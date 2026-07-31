@@ -1,65 +1,215 @@
-import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { FadeUp } from "@/components/motion-wrapper";
+import {
+  BookOpen,
+  Target,
+  Trophy,
+  ArrowRight,
+} from "lucide-react";
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (user) {
+    redirect("/dashboard");
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="relative min-h-screen overflow-hidden bg-[#050816] text-white">
+
+      {/* Background Glow */}
+
+      <div className="absolute inset-0 -z-10">
+
+        <div className="absolute left-0 top-0 h-96 w-96 rounded-full bg-green-500/20 blur-[140px]" />
+
+        <div className="absolute right-0 top-32 h-96 w-96 rounded-full bg-yellow-400/10 blur-[150px]" />
+
+        <div className="absolute bottom-0 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-emerald-500/10 blur-[160px]" />
+
+      </div>
+
+      {/* Navigation */}
+
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+
+        <h1 className="text-2xl font-bold tracking-wide">
+          Mission 
+          <span className="text-green-400">
+             CDS
+          </span>
+        </h1>
+
+        <div className="flex gap-4">
+
+          
+
+        </div>
+
+      </nav>
+
+      {/* Hero */}
+
+      <section className="mx-auto flex min-h-[80vh] max-w-7xl flex-col items-center justify-center px-6 text-center">
+
+        <FadeUp>
+
+          <span className="rounded-full border border-green-500/30 bg-green-500/10 px-5 py-2 text-sm text-green-400">
+            🇮🇳 India&apos;s Smart CDS Preparation Platform
+          </span>
+
+        </FadeUp>
+
+        <FadeUp delay={0.2}>
+
+          <h1 className="mt-8 max-w-5xl text-5xl font-extrabold leading-tight md:text-7xl">
+
+            Prepare for
+
+            <span className="bg-gradient-to-r from-green-400 via-emerald-300 to-yellow-400 bg-clip-text text-transparent">
+
+              {" "}
+              CDS{" "}
+
+            </span>
+
+            Like Never Before
+
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+        </FadeUp>
+
+        <FadeUp delay={0.4}>
+
+          <p className="mt-8 max-w-3xl text-lg leading-8 text-gray-400">
+
+            Organize your preparation with Daily Missions,
+            Track your Progress,
+            Build Study Streaks,
+            Analyze Performance,
+            and stay consistent until exam day.
+
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+        </FadeUp>
+
+        <FadeUp delay={0.6}>
+
+          <div className="mt-12 flex flex-wrap justify-center gap-5">
+
+            <Link
+              href="/auth/sign-up"
+              className="group flex items-center gap-2 rounded-xl bg-green-600 px-8 py-4 text-lg font-semibold transition duration-300 hover:-translate-y-1 hover:scale-105 hover:bg-green-500"
+            >
+              Start Preparing
+
+              <ArrowRight
+                className="transition group-hover:translate-x-1"
+                size={20}
+              />
+
+            </Link>
+
+            <Link
+              href="/auth/sign-in"
+              className="rounded-xl border border-white/10 px-8 py-4 text-lg font-semibold transition duration-300 hover:-translate-y-1 hover:border-green-400"
+            >
+              Sign In
+            </Link>
+
+          </div>
+
+        </FadeUp>
+
+      </section>
+
+      {/* Feature Cards */}
+
+      <section className="mx-auto grid max-w-7xl gap-8 px-6 pb-24 md:grid-cols-3">
+
+        <FadeUp delay={0.8}>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-green-500/40">
+
+            <Target
+              className="mb-6 text-green-400"
+              size={40}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+            <h2 className="text-2xl font-bold">
+
+              Daily Missions
+
+            </h2>
+
+            <p className="mt-4 text-gray-400">
+
+              Plan and complete your daily study tasks with priority tracking and deadlines.
+
+            </p>
+
+          </div>
+
+        </FadeUp>
+
+        <FadeUp delay={1}>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-green-500/40">
+
+            <BookOpen
+              className="mb-6 text-yellow-400"
+              size={40}
+            />
+
+            <h2 className="text-2xl font-bold">
+
+              Progress Tracking
+
+            </h2>
+
+            <p className="mt-4 text-gray-400">
+
+              Visual dashboards, study heatmaps and progress analytics help you stay consistent.
+
+            </p>
+
+          </div>
+
+        </FadeUp>
+
+        <FadeUp delay={1.2}>
+
+          <div className="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:border-green-500/40">
+
+            <Trophy
+              className="mb-6 text-orange-400"
+              size={40}
+            />
+
+            <h2 className="text-2xl font-bold">
+
+              Stay Motivated
+
+            </h2>
+
+            <p className="mt-4 text-gray-400">
+
+              Build study streaks, unlock achievements and prepare consistently until exam day.
+
+            </p>
+
+          </div>
+
+        </FadeUp>
+
+      </section>
+
+    </main>
   );
 }
